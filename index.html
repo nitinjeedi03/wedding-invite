@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nitin &amp; Harshitha</title>
+<meta name="theme-color" content="#450913">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<noscript><style>.cover{display:none!important}.pull-hint{display:none}.sheet{grid-template-rows:1fr!important}</style></noscript>
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+/* Layout: a locked maroon book cover opens onto one centred 520px column of sections,
+   with rose petals drifting over the page. One deliberate royal look, so no dark variant. */
+:root{
+  --maroon:#6e0f22;
+  --maroon-soft:#8a1c33;
+  --maroon-deep:#450913;
+  --blush:#fbe8ea;
+  --blush-deep:#f4d3d8;
+  --cream:#fff6ee;
+  --gold:#c9a24b;
+  --gold-light:#ecd694;
+  --gold-dark:#9a7430;
+  --gold-text:#85601c;
+  --ink:#3a0a14;
+  --display:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --gold-grad:linear-gradient(135deg,#f3e2a6 0%,#c9a24b 45%,#9a7430 72%,#e8cf86 100%);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{
+  margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+  background:
+    radial-gradient(900px 520px at 50% -8%,#fff6f7,transparent 65%),
+    radial-gradient(700px 600px at 100% 100%,rgba(201,162,75,.14),transparent 60%),
+    var(--blush);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
+
+.col{width:100%;max-width:520px;margin-inline:auto;position:relative}
+.sec{padding-block:clamp(44px,10vw,76px);text-align:center;position:relative}
+.eyebrow{margin:0 0 14px;font-size:.78rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-text)}
+.script{margin:0;font-family:var(--display);font-weight:400;color:var(--maroon);line-height:1.15;text-wrap:balance}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+
+/* ---------- Petals ---------- */
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* ---------- Cover ---------- */
+.cover{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-right,0px));
+  background:radial-gradient(800px 600px at 50% 40%,#7a1429,var(--maroon-deep) 70%);
+  touch-action:none;
+  transition:opacity 1.3s ease,visibility 0s linear 1.3s;
+}
+.cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+.cover-inner{display:flex;flex-direction:column;align-items:center;gap:30px}
+.book{
+  position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;
+  width:min(78vw,340px);aspect-ratio:3/4.1;perspective:1500px;
+  -webkit-tap-highlight-color:transparent;
+}
+.book-page{
+  position:absolute;inset:0;display:grid;place-items:center;border-radius:4px 10px 10px 4px;
+  background:linear-gradient(120deg,#fff1e4,var(--cream));
+  box-shadow:0 30px 50px rgba(0,0,0,.45),inset 0 0 0 10px var(--cream),inset 0 0 0 11px var(--gold);
+  color:var(--gold-dark);
+}
+.book-page .mandala{width:56%;opacity:.8}
+.book-lid{
+  position:absolute;inset:0;display:block;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1.9s cubic-bezier(.6,.05,.25,1);
+}
+.book.open .book-lid{transform:rotateY(-168deg)}
+.face{
+  position:absolute;inset:0;display:flex;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face.front{
+  flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:12%;
+  border-radius:4px 10px 10px 4px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.38),transparent 9%),
+    linear-gradient(150deg,var(--maroon-soft),var(--maroon) 50%,var(--maroon-deep));
+  box-shadow:0 30px 50px rgba(0,0,0,.45);
+  color:var(--gold-light);
+}
+.face.front::before{content:"";position:absolute;inset:11px;border:2px solid var(--gold);border-radius:3px 8px 8px 3px;pointer-events:none}
+.face.front::after{content:"";position:absolute;inset:17px;border:1px solid rgba(236,214,148,.55);border-radius:2px 6px 6px 2px;pointer-events:none}
+.face.front .mandala{display:block;width:54%;color:var(--gold-light)}
+.c-names{display:block;text-align:center;font-family:var(--display);line-height:1.1;color:var(--gold-light)}
+.c-names b{display:block;font-weight:400;font-size:clamp(1.9rem,9.5vw,2.6rem)}
+.c-names i{display:block;font-style:normal;font-size:1.3rem;color:var(--gold)}
+.c-date{display:block;font-size:.82rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-light)}
+.face.back{
+  transform:rotateY(180deg);border-radius:10px 4px 4px 10px;
+  background:linear-gradient(240deg,#fff1e4,var(--cream));
+  box-shadow:inset 0 0 0 10px var(--cream),inset 0 0 0 11px var(--gold),inset -22px 0 24px -20px rgba(110,15,34,.35);
+}
+.tap{margin:0;font-size:1rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);animation:breathe 2.8s ease-in-out infinite;transition:opacity .5s}
+.tap.hide{opacity:0;animation:none}
+@keyframes breathe{50%{opacity:.45}}
+
+/* ---------- Intro ---------- */
+.halo{position:absolute;left:50%;top:50%;width:min(110vw,460px);aspect-ratio:1;translate:-50% -50%;color:var(--gold);opacity:.17;pointer-events:none;animation:spin 200s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.intro .col>*{position:relative}
+.intro .names .script{font-size:clamp(2.7rem,13vw,3.9rem)}
+.amp{margin:.05em 0;font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--gold-dark)}
+.parents{margin:8px 0;font-style:italic;font-size:1.15rem;color:var(--maroon-soft)}
+.parents span{display:block;font-style:normal;font-size:.74rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-text)}
+.request{max-width:21em;margin:0 auto;font-size:1.22rem;color:var(--maroon)}
+.live .intro .col>*{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.22s + .6s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Save the date scroll ---------- */
+.scroll{width:min(100%,360px);margin:6px auto 0;display:flex;flex-direction:column;align-items:center}
+.rod{position:relative;width:100%;height:24px;border-radius:12px;background:linear-gradient(180deg,#f6e8b3,var(--gold) 40%,var(--gold-dark) 85%,#e0c675);box-shadow:0 6px 12px rgba(69,9,19,.25)}
+.rod::before,.rod::after{content:"";position:absolute;top:-3px;width:14px;height:30px;border-radius:7px;background:linear-gradient(180deg,#f6e8b3,var(--gold-dark))}
+.rod::before{left:-7px}
+.rod::after{right:-7px}
+.sheet{
+  display:grid;grid-template-rows:0fr;width:90%;
+  background:linear-gradient(90deg,rgba(154,116,48,.35),transparent 7%,transparent 93%,rgba(154,116,48,.35)),linear-gradient(180deg,#f7e7b0,#efd48a 55%,#e8c978);
+  box-shadow:inset 0 10px 14px -10px rgba(69,9,19,.45),inset 0 -10px 14px -10px rgba(69,9,19,.45);
+  transition:grid-template-rows 2.6s cubic-bezier(.4,0,.2,1);
+}
+.sheet.open{grid-template-rows:1fr}
+.sheet-in{min-height:0;overflow:hidden}
+.sheet-body{padding:30px 20px 34px;color:var(--maroon)}
+.sheet-body .script{font-size:2.5rem;color:var(--maroon)}
+.weekday{margin:10px 0 0;font-size:.9rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase}
+.when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:6px 0 10px}
+.when .m,.when .y{font-size:.95rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.when .d{padding:0 14px;border-inline:1.5px solid var(--gold-dark);font-size:4.4rem;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}
+.sheet-body .time{margin:0;font-size:1.3rem;font-weight:600}
+.sheet-body .place{margin:6px 0 0;font-style:italic;font-size:1.08rem}
+.pull{--dy:0px;display:flex;flex-direction:column;align-items:center;margin-top:-2px}
+.cord{width:3px;height:calc(34px + var(--dy));background:var(--gold-grad);border-radius:2px}
+.pull:not(.dragging) .cord{transition:height .8s cubic-bezier(.3,1.7,.5,1)}
+.tassel{display:block;padding:6px 14px 0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.tassel:active{cursor:grabbing}
+.tassel svg{display:block;animation:sway 3.4s ease-in-out infinite;transform-origin:50% 0}
+.pull.done .tassel{cursor:default}
+.pull.done .tassel svg{animation:none}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.pull-hint{margin:10px 0 0;font-size:1.02rem;font-style:italic;color:var(--maroon-soft);transition:opacity .6s}
+.pull-hint.hide{opacity:0}
+
+/* ---------- Countdown ---------- */
+.panel{padding:28px 18px 30px;border-radius:6px;background:linear-gradient(160deg,var(--maroon-soft),var(--maroon) 55%,var(--maroon-deep));color:var(--gold-light);box-shadow:0 18px 34px rgba(69,9,19,.28),inset 0 0 0 6px var(--maroon),inset 0 0 0 7px rgba(236,214,148,.7)}
+.panel .eyebrow{color:var(--gold-light)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.count div{padding:12px 0 10px;border:1px solid rgba(236,214,148,.4);border-radius:4px}
+.count dt{order:2;margin-top:2px;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.count dd{margin:0;font-size:2.2rem;font-weight:500;line-height:1.05;color:#fff6e6;font-variant-numeric:tabular-nums}
+.count div{display:flex;flex-direction:column;align-items:center}
+.count-done{margin:0;font-family:var(--display);font-size:2.2rem;color:var(--gold-light)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(160deg,var(--maroon-soft),var(--maroon-deep));color:var(--gold-light);font-size:1.05rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px rgba(69,9,19,.28);transition:transform .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn svg{flex:none;width:20px;height:20px}
+.btn.added{background:linear-gradient(160deg,#a8812f,var(--gold-dark));border-color:var(--gold-light);color:#fff8e6}
+.cal-note{margin:12px 0 0;min-height:1.4em;font-size:.98rem;font-style:italic;color:var(--maroon-soft)}
+
+/* ---------- Festivities ---------- */
+.sec h2.script{font-size:clamp(2.4rem,11vw,3.2rem)}
+.rail{
+  position:relative;display:flex;gap:14px;margin-top:22px;padding:10px calc(50% - min(74vw,300px)/2) 22px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.rail::-webkit-scrollbar{display:none}
+.card{
+  position:relative;flex:0 0 min(74vw,300px);min-width:0;scroll-snap-align:center;padding:30px 20px 28px;
+  background:linear-gradient(170deg,#fffaf3,var(--cream));border:1px solid var(--gold);border-radius:6px;
+  box-shadow:0 14px 28px rgba(110,15,34,.16);
+}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,75,.55);border-radius:3px;pointer-events:none}
+.ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(160deg,var(--maroon-soft),var(--maroon-deep));color:var(--gold-light);box-shadow:0 0 0 3px var(--cream),0 0 0 4px var(--gold)}
+.ico svg{width:34px;height:34px}
+.card h3{margin:0;font-size:1.55rem;font-weight:600;color:var(--maroon);letter-spacing:.04em;text-wrap:balance}
+.card .rule{width:56px;height:1px;margin:12px auto;background:var(--gold)}
+.card .day{margin:0;font-size:1.1rem;font-weight:500}
+.card .time{margin:6px 0 0;font-size:1.25rem;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums}
+.card .where{margin:10px 0 0;font-size:1rem;font-style:italic;color:var(--maroon-soft)}
+.dots{display:flex;align-items:center;justify-content:center;gap:14px}
+.dots .dotrow{display:flex;gap:8px}
+.dot{width:10px;height:10px;padding:0;border:1.5px solid var(--gold-dark);border-radius:50%;background:transparent;cursor:pointer;transition:background .3s,transform .3s;-webkit-tap-highlight-color:transparent}
+.dot[aria-current="true"]{background:var(--maroon);border-color:var(--maroon);transform:scale(1.3)}
+.nav{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--gold);border-radius:50%;background:var(--cream);color:var(--maroon);cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.nav svg{width:18px;height:18px}
+
+/* ---------- Venue ---------- */
+.venue-name{margin:0;font-size:1.7rem;font-weight:600;line-height:1.25;color:var(--maroon);text-wrap:balance}
+.venue-city{margin:4px 0 22px;font-size:1.1rem;font-style:italic;letter-spacing:.12em;color:var(--maroon-soft)}
+
+/* ---------- Footer ---------- */
+footer.sec{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.heart{display:block;width:42px;height:42px;margin:0 auto 10px;color:var(--maroon);animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+footer .script{font-size:2.3rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  #petals{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <button class="book" id="book" type="button" aria-label="Open the wedding invitation">
+      <span class="book-page"><span class="mandala"></span></span>
+      <span class="book-lid">
+        <span class="face front">
+          <span class="mandala"></span>
+          <span class="c-names"><b>Nitin</b><i>&amp;</i><b>Harshitha</b></span>
+          <span class="c-date">18 December 2026</span>
+        </span>
+        <span class="face back"></span>
+      </span>
+    </button>
+    <p class="tap" id="tap">Tap the book to open</p>
+  </div>
+</div>
+
+<main id="invite">
+
+  <!-- INTRO -->
+  <section class="sec intro">
+    <div class="halo mandala" aria-hidden="true"></div>
+    <div class="col">
+      <p class="eyebrow" style="--i:0">Together with their families</p>
+      <div class="names" style="--i:1">
+        <h2 class="script">Nitin Jeedi</h2>
+        <div class="amp">&amp;</div>
+        <h2 class="script">Chanda Harshitha</h2>
+      </div>
+      <div class="orn" style="--i:2"><i></i></div>
+      <p class="parents" style="--i:3"><span>Son of</span>Mallayya Jeedi &amp; Rathnamma</p>
+      <p class="parents" style="--i:4"><span>Daughter of</span>Chanda Mallikarjuna &amp; Chanda Bharathi</p>
+      <div class="orn" style="--i:5"><i></i></div>
+      <p class="request" style="--i:6">request the honour of your presence as they begin their forever</p>
+    </div>
+  </section>
+
+  <!-- SAVE THE DATE -->
+  <section class="sec" id="date">
+    <div class="col">
+      <p class="eyebrow">Save the date</p>
+      <div class="scroll" id="scrollWrap">
+        <div class="rod"></div>
+        <div class="sheet" id="sheet">
+          <div class="sheet-in">
+            <div class="sheet-body">
+              <p class="script">Shubh Muhurtham</p>
+              <p class="weekday">Friday</p>
+              <div class="when">
+                <span class="m">December</span>
+                <span class="d">18</span>
+                <span class="y">2026</span>
+              </div>
+              <p class="time">9:00 &ndash; 10:00 AM</p>
+              <p class="place">Shri Ramalingeshwara Temple Killa, Mudgal</p>
+            </div>
+          </div>
+        </div>
+        <div class="rod"></div>
+        <div class="pull" id="pull">
+          <div class="cord"></div>
+          <button class="tassel" id="tassel" type="button" aria-label="Pull the tassel to unroll the date" aria-expanded="false">
+            <svg viewBox="0 0 44 92" width="44" height="92" aria-hidden="true">
+              <circle cx="22" cy="9" r="8" fill="#c9a24b" stroke="#9a7430"/>
+              <path d="M14 16h16l4 12H10z" fill="#d9b861" stroke="#9a7430"/>
+              <g stroke="#8a1c33" stroke-width="2.6" stroke-linecap="round"><path d="M12 30v54M17 30v60M22 30v62M27 30v60M32 30v54"/></g>
+              <g stroke="#c9a24b" stroke-width="2.6" stroke-linecap="round"><path d="M12 70v14M17 74v16M22 76v16M27 74v16M32 70v14"/></g>
+              <rect x="9" y="26" width="26" height="6" rx="3" fill="#c9a24b" stroke="#9a7430"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="pull-hint" id="pullHint">Pull the tassel to unroll the date</p>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN + CALENDAR -->
+  <section class="sec" id="countdown">
+    <div class="col">
+      <div class="panel">
+        <p class="eyebrow">Counting down to the muhurtham</p>
+        <dl class="count" id="count">
+          <div><dd id="cD">00</dd><dt>Days</dt></div>
+          <div><dd id="cH">00</dd><dt>Hours</dt></div>
+          <div><dd id="cM">00</dd><dt>Minutes</dt></div>
+          <div><dd id="cS">00</dd><dt>Seconds</dt></div>
+        </dl>
+        <p class="count-done" id="countDone" hidden>The muhurtham time has arrived</p>
+      </div>
+      <div class="orn"><i></i></div>
+      <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span id="calLabel">Add to calendar</span>
+      </a>
+      <p class="cal-note" id="calNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- WEDDING FESTIVITIES -->
+  <section class="sec" id="festivities">
+    <div class="col">
+      <p class="eyebrow">Join us for</p>
+      <h2 class="script">Wedding Festivities</h2>
+      <div class="rail" id="rail" tabindex="0" aria-label="Wedding events, swipe to browse">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="31" r="10"/><circle cx="31" cy="31" r="10"/><path d="M24 4l4.5 5.5L24 15l-4.5-5.5z"/></svg></div>
+          <h3>Engagement</h3>
+          <div class="rule"></div>
+          <p class="day">Thursday, 17 December 2026</p>
+          <p class="time">7:00 PM</p>
+          <p class="where">Shri Ramalingeshwara Temple Killa, Mudgal</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5c5 7 8 10 8 15a8 8 0 0 1-16 0c0-5 3-8 8-15z"/><path d="M9 33h30c0 6-6 10-15 10S9 39 9 33z"/></svg></div>
+          <h3>Wedding Muhurtham</h3>
+          <div class="rule"></div>
+          <p class="day">Friday, 18 December 2026</p>
+          <p class="time">9:00 &ndash; 10:00 AM</p>
+          <p class="where">Shri Ramalingeshwara Temple Killa, Mudgal</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7h22c0 11-4.5 18-11 18S13 18 13 7z"/><path d="M24 25v14M16 41h16"/><path d="M6 6l2 3M42 6l-2 3M24 1v3"/></svg></div>
+          <h3>Wedding Reception</h3>
+          <div class="rule"></div>
+          <p class="day">Friday, 18 December 2026</p>
+          <p class="time">12:00 PM onwards</p>
+          <p class="where">Shri Ramalingeshwara Temple Killa, Mudgal</p>
+        </article>
+      </div>
+      <div class="dots">
+        <button class="nav" id="prev" type="button" aria-label="Previous event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dotrow" id="dots"></div>
+        <button class="nav" id="next" type="button" aria-label="Next event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="sec" id="venue">
+    <div class="col">
+      <p class="eyebrow">Venue</p>
+      <p class="venue-name">Shri Ramalingeshwara Temple Killa</p>
+      <p class="venue-city">Mudgal</p>
+      <a class="btn" href="https://maps.app.goo.gl/77m7qyyPcQnsFE4A6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Get directions
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="sec">
+  <div class="col">
+    <div class="orn"><i></i></div>
+    <svg class="heart" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Heart"><path d="M12 21.2l-1.5-1.3C5.4 15.4 2 12.4 2 8.7 2 5.7 4.3 3.5 7.2 3.5c1.7 0 3.4.8 4.8 2.3 1.4-1.5 3.1-2.3 4.8-2.3 2.9 0 5.2 2.2 5.2 5.2 0 3.7-3.4 6.7-8.5 11.2z"/></svg>
+    <p class="script">Nitin &amp; Harshitha</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var root=document.documentElement;
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  root.classList.add('locked');
+
+  /* ---------- Mandala emblem ---------- */
+  function mandala(){
+    var s='<svg viewBox="-100 -100 200 200" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">';
+    s+='<circle r="96"/><circle r="92" stroke-width=".6"/>';
+    var i;
+    for(i=0;i<24;i++){s+='<circle cx="0" cy="-84" r="2" fill="currentColor" stroke="none" transform="rotate('+(i*15)+')"/>';}
+    for(i=0;i<16;i++){s+='<path transform="rotate('+(i*22.5)+')" d="M0 -78 C 9 -66 9 -54 0 -44 C -9 -54 -9 -66 0 -78Z" fill="currentColor" fill-opacity=".12"/>';}
+    for(i=0;i<12;i++){s+='<path transform="rotate('+(i*30)+')" d="M0 -50 C 12 -40 12 -28 0 -18 C -12 -28 -12 -40 0 -50Z"/>';}
+    s+='<circle r="34" stroke-width=".7"/>';
+    for(i=0;i<8;i++){s+='<path transform="rotate('+(i*45+22.5)+')" d="M0 -26 C 7 -19 7 -12 0 -7 C -7 -12 -7 -19 0 -26Z" fill="currentColor" fill-opacity=".2"/>';}
+    s+='<circle r="5" fill="currentColor"/></g></svg>';
+    return s;
+  }
+  var m=document.querySelectorAll('.mandala');
+  for(var mi=0;mi<m.length;mi++){m[mi].innerHTML=mandala();}
+
+  /* ---------- Book cover ---------- */
+  var book=$('book'),cover=$('cover'),tap=$('tap'),opened=false;
+  function openBook(){
+    if(opened)return;
+    opened=true;
+    book.classList.add('open');
+    tap.classList.add('hide');
+    setTimeout(function(){
+      cover.classList.add('gone');
+      root.classList.remove('locked');
+      document.body.classList.add('live');
+      window.scrollTo(0,0);
+    },reduce?200:2100);
+    setTimeout(function(){cover.hidden=true;},reduce?600:3600);
+  }
+  book.addEventListener('click',openBook);
+
+  /* ---------- Falling rose petals ---------- */
+  var cv=$('petals');
+  if(cv&&cv.getContext&&!reduce){
+    var ctx=cv.getContext('2d'),W=0,H=0,petals=[],run=true;
+    var cols=['#e8788f','#f2a0b2','#d84f6b','#f6b9c5','#b3243f'];
+    var resize=function(){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      W=window.innerWidth;H=window.innerHeight;
+      cv.width=W*dpr;cv.height=H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    var make=function(init){
+      return{x:Math.random()*W,y:init?Math.random()*H:-24,s:5+Math.random()*8,vy:.3+Math.random()*.6,
+        vx:(Math.random()-.5)*.3,r:Math.random()*6.28,vr:(Math.random()-.5)*.025,ph:Math.random()*6.28,
+        sw:.4+Math.random()*.7,flip:.6+Math.random()*1.2,c:cols[Math.floor(Math.random()*cols.length)],a:.5+Math.random()*.35};
+    };
+    resize();
+    var n=window.innerWidth<600?16:26;
+    for(var pi=0;pi<n;pi++){petals.push(make(true));}
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(frame);});
+    var t=0;
+    var frame=function(){
+      if(!run)return;
+      t+=.016;
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<petals.length;i++){
+        var p=petals[i];
+        p.y+=p.vy;
+        p.x+=p.vx+Math.sin(t*p.sw+p.ph)*.5;
+        p.r+=p.vr;
+        if(p.y>H+24||p.x<-40||p.x>W+40){petals[i]=make(false);continue;}
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.r);
+        ctx.scale(Math.cos(t*p.flip+p.ph)*.5+.6,1);
+        ctx.globalAlpha=p.a;
+        ctx.fillStyle=p.c;
+        ctx.beginPath();
+        ctx.moveTo(0,-p.s);
+        ctx.bezierCurveTo(p.s*.95,-p.s*.6,p.s*.7,p.s*.7,0,p.s);
+        ctx.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.95,-p.s*.6,0,-p.s);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Tassel and scroll ---------- */
+  var tassel=$('tassel'),pull=$('pull'),sheet=$('sheet'),hint=$('pullHint'),wrap=$('scrollWrap');
+  var dragging=false,startY=0,dy=0,unrolled=false;
+  function unroll(){
+    if(unrolled)return;
+    unrolled=true;dragging=false;
+    pull.classList.remove('dragging');
+    pull.classList.add('done');
+    pull.style.setProperty('--dy','0px');
+    sheet.classList.add('open');
+    hint.classList.add('hide');
+    tassel.setAttribute('aria-expanded','true');
+    tassel.setAttribute('aria-label','Date unrolled');
+    setTimeout(function(){wrap.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});},reduce?100:1400);
+  }
+  tassel.addEventListener('pointerdown',function(e){
+    if(unrolled)return;
+    dragging=true;startY=e.clientY;dy=0;
+    pull.classList.add('dragging');
+    try{tassel.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  tassel.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    dy=Math.max(0,Math.min(90,e.clientY-startY));
+    pull.style.setProperty('--dy',dy+'px');
+    if(dy>=70)unroll();
+  });
+  function endDrag(){
+    if(!dragging)return;
+    dragging=false;
+    pull.classList.remove('dragging');
+    if(dy>=40||dy<6){unroll();}else{pull.style.setProperty('--dy','0px');}
+  }
+  tassel.addEventListener('pointerup',endDrag);
+  tassel.addEventListener('pointercancel',endDrag);
+  tassel.addEventListener('click',function(e){if(e.detail===0)unroll();});
+
+  /* ---------- Countdown ---------- */
+  var target=new Date('2026-12-18T09:00:00+05:30').getTime();
+  var cD=$('cD'),cH=$('cH'),cM=$('cM'),cS=$('cS'),cnt=$('count'),done=$('countDone');
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){cnt.hidden=true;done.hidden=false;return;}
+    var s=Math.floor(d/1000);
+    cD.textContent=pad(Math.floor(s/86400));
+    cH.textContent=pad(Math.floor(s%86400/3600));
+    cM.textContent=pad(Math.floor(s%3600/60));
+    cS.textContent=pad(s%60);
+  }
+  tick();
+  setInterval(tick,1000);
+
+  /* ---------- Add to calendar ---------- */
+  var cal=$('calBtn');
+  var q=function(k,v){return k+'='+encodeURIComponent(v);};
+  cal.href='https://calendar.google.com/calendar/render?'+[
+    q('action','TEMPLATE'),
+    q('text','Wedding of Nitin Jeedi & Chanda Harshitha'),
+    'dates='+encodeURIComponent('20261218T090000/20261218T100000'),
+    q('ctz','Asia/Kolkata'),
+    q('location','Shri Ramalingeshwara Temple Killa, Mudgal'),
+    q('details','Muhurtham 9:00 to 10:00 AM. Engagement on 17 December 2026 at 7:00 PM. Wedding Reception on 18 December 2026 from 12:00 PM onwards.')
+  ].join('&');
+  cal.addEventListener('click',function(){
+    cal.classList.add('added');
+    $('calLabel').textContent='Added to calendar';
+    $('calNote').textContent='Check Google Calendar to save the event.';
+  });
+
+  /* ---------- Festivities rail ---------- */
+  var rail=$('rail'),cards=[].slice.call(rail.children),dotsEl=$('dots'),prev=$('prev'),next=$('next'),dots=[],ticking=false;
+  cards.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='dot';b.setAttribute('aria-label','Go to event '+(i+1));
+    b.addEventListener('click',function(){go(i);});
+    dotsEl.appendChild(b);dots.push(b);
+  });
+  function go(i){
+    i=Math.max(0,Math.min(cards.length-1,i));
+    cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'});
+  }
+  function current(){
+    var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;
+    cards.forEach(function(c,i){
+      var dd=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);
+      if(dd<bd){bd=dd;best=i;}
+    });
+    return best;
+  }
+  function sync(){
+    var c=current();
+    dots.forEach(function(d,i){d.setAttribute('aria-current',i===c?'true':'false');});
+    prev.disabled=c===0;next.disabled=c===cards.length-1;
+    ticking=false;
+  }
+  rail.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(sync);}},{passive:true});
+  prev.addEventListener('click',function(){go(current()-1);});
+  next.addEventListener('click',function(){go(current()+1);});
+  rail.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();go(current()+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(current()-1);}
+  });
+  window.addEventListener('resize',sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>
